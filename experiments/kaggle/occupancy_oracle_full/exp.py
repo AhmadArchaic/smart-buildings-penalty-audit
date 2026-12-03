@@ -57,7 +57,9 @@ def run(scen):
         def hooked():
             ri, rr = orig()
             z = ri.zone_reward_infos
-            rec.append([z[k].average_occupancy for k in sorted(z, key=num)])
+            ts = ri.start_timestamp.seconds                   # called twice per step: keep one record per step
+            if not rec or rec[-1][0] != ts:
+                rec.append((ts, [z[k].average_occupancy for k in sorted(z, key=num)]))
             return ri, rr
         env.get_reward_info_and_response = hooked
         md = ev.create_building_meta_data(env, d)
@@ -65,7 +67,8 @@ def run(scen):
         ev.run_policy(env, tr, pol, STEPS)
         r = np.array(tr.rewards, float); c = tr.reward_components or []
         m = lambda k: float(np.mean([x.get(k, 0) for x in c])) if c else None
-        occ = np.array(rec[-STEPS:], float) > 0
+        assert len(rec) == STEPS, (len(rec), STEPS)
+        occ = np.array([o for _, o in rec], float) > 0
         return [float(-r.mean()), m("normalized_productivity_regret"), m("normalized_energy_cost"), m("normalized_carbon_emission")], occ, pol
 
     class Rec(CtrlX):
