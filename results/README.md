@@ -10,6 +10,7 @@ Per-scenario result files (Round 2 simulator):
 | `occupancy_release_30.csv` | afternoon release: CtrlX, true occupancy, estimator (1 K) | Fig. 2b |
 | `occupancy_oracle_full_30.csv` | full-day occupancy oracle: release, holiday, full_L1 (30 scenarios x 7 days) | Sec. 6 |
 | `cooling_night_10.csv` | cooling and night settings on top of the 268 K entry (10 scenarios x 7 days) | Sec. 5 |
+| `warm_start_6_buildings.csv` | CtrlX vs its online identification, fresh each scenario or carried from the previous weather of the same building (6 buildings x 5 weathers x 7 days) | Sec. 5 |
 
 Three Kaggle runs are summarised here rather than exported (their scripts are in `experiments/kaggle/`;
 the per-scenario logs stay in the private notebook versions):
