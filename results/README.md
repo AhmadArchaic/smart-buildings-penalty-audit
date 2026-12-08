@@ -18,6 +18,7 @@ the per-scenario logs stay in the private notebook versions):
 | Run | Script | Result (change in total vs its base) |
 |---|---|---|
 | Frost floor 268 K, 30 scenarios x 7 days | `ideas3_floor_30.py` | Fairbanks -6.5%, total -2.8%, other climates unchanged; hidden leaderboard 0.00983 -> 0.00969 |
+| Frost floor 240 K, hidden leaderboard only | `submission/loader_floor240.py` | 0.00962 (Fairbanks week locally: -0.1% vs 268 K) |
 | Optimizer weights and floor 262 K, 10 scenarios x 7 days | `weights_floor262/exp.py` | floor 262 K -0.06%; comfort_cost 45k / 30k <= 0.001%; gas_cost_ratio 0.20 / 0.45 exactly 0 (CtrlX prices gas from the tariff tables, so this setting is unused) |
 | Empty-building cooling limit, 4 scenarios x 7 days | `hot_climate_standby_max.py` | 307 K vs 312 / 317 / 322 K: identical scores in all four |
 
